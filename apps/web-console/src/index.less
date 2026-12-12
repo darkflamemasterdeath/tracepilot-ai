@@ -1,0 +1,74 @@
+// 全局样式。Less 相比 css 多了变量/嵌套/混入——先用变量和嵌套热身。
+//
+// —— 深色观测台色板（全局唯一定义处）——
+// 底 #0F1115 / 面板 #171A21 / 浮层 #1E222B / 描边 #2A2F3A
+// 文字 #E6E9EF · #9AA3B2 · #6B7383   强调 #4F8CFF
+// 状态 绿 #3FB950 · 黄 #E3B341 · 红 #F85149
+@bg-base: #0f1115;
+@panel: #171a21;
+@elevated: #1e222b;
+@border: #2a2f3a;
+@text-main: #e6e9ef;
+@text-dim: #9aa3b2;
+@accent: #4f8cff;
+
+// 整站锁死视口：滚动只允许发生在内容面板/表格内部，窗口永不滚
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  color: @text-main;
+  background: @bg-base;
+  font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+// 数据类文本统一等宽：报错、堆栈、Diff、路径的「数据感」靠它
+code,
+pre {
+  font-family: Consolas, "JetBrains Mono", Monaco, monospace;
+}
+
+// —— 全站滚动条皮肤：细、圆、透明轨道，深色下不刺眼 ——
+// （覆盖普通 div、antd 表格体、补丁块；Firefox 用 scrollbar-width/scrollbar-color）
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3a4150 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a4150;
+  border-radius: 999px;
+  // 两侧留 2px 透明边，thumb 视觉上更「悬浮」
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #525c6e;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+// Monaco 自带滚动条（不吃 ::-webkit-scrollbar），单独给它上同款配色
+.monaco-scrollable-element > .scrollbar > .slider {
+  background: #3a4150 !important;
+  border-radius: 999px;
+}

@@ -1,0 +1,11 @@
+---
+description: 动手前先读项目进度，完成一步后更新 Progress/STATUS.md
+alwaysApply: true
+---
+
+# 项目进度
+
+- 开始实现前先读 `Progress/STATUS.md`。做到哪一步以该文件的「当前状态」和「下一步」为准，不要凭对话记忆判断。
+- 设计细节在 `docs/01` 到 `docs/04`。进度和已完成范围以 `Progress/STATUS.md` 为准。
+- 完成一个步骤后，在同一次改动里更新 `Progress/STATUS.md`：该步标为已完成，写下结果和关键路径，并把「下一步」改成下一项。
+- 被监控的线上前端不放进本仓库。它通过安装 SDK 与 Vite 插件、用 `appKey` 关联。`apps/demo-shop` 只是本地靶场。

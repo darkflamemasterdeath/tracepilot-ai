@@ -1,0 +1,44 @@
+// 详情页专属样式（Less 嵌套：.issue-detail 下的子元素缩进书写）
+.issue-detail {
+  .detail-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    // 与返回按钮同行时压平标题外边距
+    .ant-typography {
+      margin: 0;
+    }
+  }
+
+  .timeline-time {
+    margin-right: 8px;
+    color: #6b7383;
+    font-variant-numeric: tabular-nums; // 数字等宽，时间列对齐
+  }
+}
+
+.source-viewer {
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  overflow: hidden;
+
+  .source-path {
+    padding: 8px 12px;
+    background: #1e222b;
+    border-bottom: 1px solid #2a2f3a;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    color: #9aa3b2;
+    word-break: break-all; // 长路径换行而不是撑破容器
+  }
+
+  // 报错行：深底上用半透明红铺整行 + 行号槽红标
+  .error-line {
+    background: rgba(248, 81, 73, 0.16);
+  }
+
+  .error-line-gutter {
+    background: #f85149;
+  }
+}

@@ -1,0 +1,27 @@
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  application:
+    name: java-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tracepilotDb
+    username: root
+    password: "123456"
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  mvc:
+    async:
+      request-timeout: 300000   # 5 分钟。SSE 流式响应走异步请求，默认约 30 秒超时会把 LLM 生成到一半的流掐断
+server:
+  port: 8080
+
+tracepilot:
+  internal-token: ${TRACEPILOT_INTERNAL_TOKEN:dev-internal-token}
+  jwt-secret: ${TRACEPILOT_JWT_SECRET:dev-jwt-secret-change-me-32bytes!!}
+  jwt-expiry-minutes: 720
+  ai-service:
+    base-url: ${TRACEPILOT_AI_BASE_URL:http://localhost:8000}

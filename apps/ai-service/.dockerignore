@@ -1,0 +1,5 @@
+# 镜像里绝不进配置/密钥
+.local.env
+.env
+__pycache__
+.venv

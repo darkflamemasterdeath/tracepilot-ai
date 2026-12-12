@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: "123456"
+      POSTGRES_DB: tracepilotDb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+  java-service:
+    build: ./apps/java-service
+    ports:
+      - "8080:8080"
+    environment:
+      # 容器内互访用服务名做主机名
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tracepilotDb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: "123456"
+      SPRING_DATA_REDIS_HOST: redis
+      TRACEPILOT_INTERNAL_TOKEN: dev-internal-token
+      TRACEPILOT_AI_BASE_URL: http://ai-service:8000
+    volumes:
+      # sourcemap 落盘要跨容器重启存活
+      - ./apps/java-service/data:/app/data
+    depends_on:
+      - postgres
+      - redis
+
+  ai-service:
+    build: ./apps/ai-service
+    ports:
+      - "8000:8000"
+    # 密钥类配置从宿主机的 .local.env 读，不进镜像、不进 yaml
+    env_file:
+      - path: ./apps/ai-service/.local.env
+        required: false
+    environment:
+      # 网络位置相关的值必须覆盖 env_file 里的本机地址
+      JAVA_BASE_URL: http://java-service:8080
+      INTERNAL_TOKEN: dev-internal-token
+      DATABASE_URL: postgresql://root:123456@postgres:5432/tracepilotDb
+    depends_on:
+      - postgres
+      - redis
+      - java-service
+
+  web-console:
+    build:
+      context: .
+      dockerfile: apps/web-console/Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - java-service
+
+volumes:
+  pgdata:
+  redisdata:

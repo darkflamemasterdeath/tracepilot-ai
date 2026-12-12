@@ -1,0 +1,12 @@
+node_modules
+dist/
+.idea
+target
+.local.env
+demo-shop/
+.venv
+__pycache__
+.mvn
+apps/java-service/data
+apps/java-service/target
+docs/

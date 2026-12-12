@@ -1,0 +1,13 @@
+# 仓库根目录的 dockerignore（web-console 构建上下文是仓库根）
+.git
+node_modules
+**/node_modules
+dist
+**/dist
+.venv
+**/.venv
+target
+**/target
+.idea
+.vscode
+*.log

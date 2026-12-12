@@ -1,0 +1,72 @@
+// 控制台整体布局（深色观测台版）。Less 的嵌套把「父子层级」直接写成缩进。
+//
+// 滚动问题的两道锁：
+//   1. 外壳 position:fixed 脱离文档流 → 窗口层面不可能有滚动条；
+//   2. 内容面板 overflow:hidden → 内容面板自己也滚不了，
+//      滚动只剩表格内部一条（antd scroll.y）和详情页自己的容器。
+// 关键规则用双类名（.ant-layout.console）压过 antd 运行时注入的样式。
+
+@bg-base: #0f1115;
+@panel: #171a21;
+@border: #2a2f3a;
+@text-dim: #9aa3b2;
+
+.ant-layout.console {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .ant-layout-header.console-header {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    background: #12151b;
+    border-bottom: 1px solid @border;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02);
+
+    .ant-typography {
+      color: #fff;
+      margin: 0;
+      font-weight: 650;
+      letter-spacing: 0.2px;
+    }
+
+    // 顶部左侧的品牌强调条：一个小圆点给纯文字 logo 一点记忆点
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      margin-right: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f8cff, #7c5cff);
+      box-shadow: 0 0 12px rgba(79, 140, 255, 0.55);
+    }
+  }
+
+  .ant-layout-content.console-content {
+    padding: 24px;
+    background: @bg-base;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden; // 内容面板断滚：仪表盘一页放下，不出现滚动条
+
+    .content-card {
+      height: 100%;
+      box-sizing: border-box;
+      padding: 24px;
+      border-radius: 14px;
+      background: @panel;
+      border: 1px solid @border;
+    }
+
+    // 详情视图的合法滚动区：Monaco、时间线这些长内容在这里滚
+    .detail-scroll {
+      height: 100%;
+      overflow-y: auto;
+    }
+  }
+}
